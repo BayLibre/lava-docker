@@ -6,7 +6,7 @@ on:  # yamllint disable-line rule:truthy rule:line-length
 
 jobs:
   lava-lab-gen-syntax:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ['3.8', '3.9.20', "3.10.15", "3.11.9", "3.12.6", 3.13]
