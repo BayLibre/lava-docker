@@ -6,7 +6,7 @@ on:  # yamllint disable-line rule:truthy rule:line-length
 
 jobs:
   lava-lab-gen-syntax:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ['3.8', '3.9.20', "3.10.15", "3.11.9", "3.12.6", 3.13]
@@ -29,7 +29,7 @@ jobs:
           grep -q 2024.xx $OUTDIR/local/masterci1/Dockerfile || exit 1
           grep -q 2024.xx $OUTDIR/local/lab-ci-0/Dockerfile || exit 1
   check-lava-lab-gen:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: install lavacli
@@ -41,13 +41,13 @@ jobs:
       - name: Build lava-docker
         run: cd output/local && docker compose build
   lava-docker-tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: run custom mini tests framwork
         run: ./tests.py
   check-formats:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: install yamllint
@@ -57,7 +57,7 @@ jobs:
       - name: verify yml files
         run: find -iname '*.yml' | xargs yamllint
   check-lava-healthcheck:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: install lavacli
@@ -79,7 +79,7 @@ jobs:
         # yamllint disable-line rule:line-length
         run: sh .github/workflows/lavacli.sh health 1
   check-lava-upgrade:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: install lavacli
